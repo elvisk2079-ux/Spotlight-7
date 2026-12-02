@@ -18,31 +18,8 @@ const P = [
   { id: "seq", phrase: "opened, saw, ran", ru: "цепочка действий — Past Simple" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Past Simple — что случилось (точка). Past Continuous — что происходило (процесс, длинная линия).",
-    blocks: [
-      { h: "Past Simple — что случилось", lines: [
-        ["I *visited* my granny last Sunday.", "действие было и закончилось"],
-        ["He *opened* the door, *saw* a cat and *laughed*.", "цепочка действий одно за другим"],
-        ["правильные: play → play*ed*, like → lik*ed*, study → stud*ied*, stop → stop*ped*", ""],
-        ["неправильные: go → *went*, see → *saw*, take → *took*", "2-я колонка таблицы"],
-        ["*didn't* + V · *Did* you go? — Yes, I *did*.", "после did — начальная форма"] ] },
-      { h: "Past Continuous — что происходило", lines: [
-        ["At 6 o'clock yesterday I *was watching* TV.", "процесс в определённый момент"],
-        ["I / he / she / it *was* + V-ing · you / we / they *were* + V-ing", ""],
-        ["She *wasn't* sleeping. *Were* they playing? — Yes, they *were*.", "отрицание и вопрос"],
-        ["at 5 o'clock yesterday, all day, all morning, while, when, as", "слова-подсказки"] ] },
-      { h: "when — длинное действие прервали", lines: [
-        ["I *was having* a bath *when* the phone *rang*.", "Я принимал ванну (процесс), и тут зазвонил телефон (короткое)."],
-        ["длинное → Past Continuous · короткое → Past Simple", ""] ] },
-      { h: "while — два процесса одновременно", lines: [
-        ["Mum *was cooking while* Dad *was reading*.", "Мама готовила, пока папа читал."],
-        ["while + Past Continuous", "while = пока, в то время как"] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ I was go.  ✓ I *was going*.", "после was / were — глагол с -ing"],
-        ["✗ Did you saw…?  ✓ Did you *see*…?", "после did — начальная форма"],
-        ["✗ They was playing.  ✓ They *were* playing.", "they / we / you → were"] ] }
-    ] },
+  { type: "map", title: "Карта правил: Past Simple vs Past Continuous", short: "Карта", src: "maps/past-simple-vs-continuous.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   /* ---------- Часть 1. Past Simple ---------- */
   { type: "gaps", part: "Часть 1. Past Simple", partSub: "Правильные и неправильные глаголы",

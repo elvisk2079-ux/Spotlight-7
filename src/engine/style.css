@@ -208,3 +208,8 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 .part h2 { margin: 0; font-size: 21px; color: var(--on-accent); }
 .part p { margin: 4px 0 0; font-size: 15px; opacity: .9; }
 .board-end { margin-top: 40px; }
+.mapbox { display: flex; flex-direction: column; gap: 12px; }
+.map-link { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.map-img { display: block; width: 100%; height: auto; }
+.map-tip { margin: 0; font-size: 14px; color: var(--muted); }
+

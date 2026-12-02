@@ -214,6 +214,11 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 .part h2 { margin: 0; font-size: 21px; color: var(--on-accent); }
 .part p { margin: 4px 0 0; font-size: 15px; opacity: .9; }
 .board-end { margin-top: 40px; }
+.mapbox { display: flex; flex-direction: column; gap: 12px; }
+.map-link { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.map-img { display: block; width: 100%; height: auto; }
+.map-tip { margin: 0; font-size: 14px; color: var(--muted); }
+
 </style>
 
 <header class="hero wrap">
@@ -253,7 +258,7 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: работает каждый день или прямо сейчас? -s, do/does, am/is/are + -ing
-const META = { ls: "s7g-m1-ps-pc", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m1-ps-pc", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "s3", phrase: "he works, she watches", ru: "he / she / it + -s" },
   { id: "neg", phrase: "don't / doesn't + V", ru: "отрицание Present Simple" },
@@ -266,28 +271,8 @@ const P = [
   { id: "state", phrase: "like, know, want", ru: "глаголы состояния: без -ing" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Жёлтым выделено самое важное. Потом переходи к заданиям.",
-    blocks: [
-      { h: "Present Simple — обычно, всегда, часто", lines: [
-        ["I *play* football every Saturday.", "Я играю в футбол каждую субботу."],
-        ["He *plays*, she *watches*, it *flies*.", "he / she / it → прибавь -s / -es / -ies"],
-        ["She *doesn't* like milk. *Does* she like tea?", "отрицание и вопрос — с do / does"],
-        ["always, usually, often, sometimes, never, every day, on Mondays", "слова-подсказки"] ] },
-      { h: "Present Continuous — прямо сейчас", lines: [
-        ["Look! The baby *is sleeping*.", "Смотри! Малыш спит (сейчас)."],
-        ["I *am* reading. He *is* reading. They *are* reading.", "am / is / are + глагол с -ing"],
-        ["He *isn't* sleeping. *Is* he playing?", "отрицание и вопрос — с am / is / are"],
-        ["now, right now, at the moment, today, Look! Listen!", "слова-подсказки"] ] },
-      { h: "Как прибавить -ing", lines: [
-        ["read → reading, play → playing", "обычно просто -ing"],
-        ["write → writing, dance → dancing", "немое -e убираем"],
-        ["swim → swimming, run → running, sit → sitting", "короткое слово: согласная удваивается"],
-        ["lie → lying", "-ie → -y"] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ I am liking pizza.  ✓ I *like* pizza.", "like, love, hate, want, know, need, understand — без -ing"],
-        ["✗ She play tennis.  ✓ She *plays* tennis.", "не забывай -s у he / she / it"] ] }
-    ] },
+  { type: "map", title: "Карта правил: Present Simple vs Present Continuous", short: "Карта", src: "maps/ps-vs-pc.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Обычно или сейчас?", short: "Сортировка",
     instr: "Прочитай предложение. Это обычное действие или то, что происходит сейчас?",
@@ -468,7 +453,7 @@ function card(num, def) {
   const ex = el("article", "ex");
   const head = el("div", "ex-head");
   const h3 = el("h3");
-  h3.append(el("span", "num", def.type === "rule" ? "Правило" : `Задание ${++TASKN}`), def.title);
+  h3.append(el("span", "num", def.type === "rule" ? "Правило" : def.type === "map" ? "Карта" : `Задание ${++TASKN}`), def.title);
   const score = el("span", "score");
   head.append(h3, score);
   ex.append(head, el("p", "instr", def.instr));
@@ -979,6 +964,19 @@ RENDER.sort = function (d) {
     li.append(btns, fb); ol.append(li);
   });
   d.body.append(ol);
+};
+
+/* ===== Mind map picture(s) at the top of a grammar page ===== */
+RENDER.map = function (d) {
+  const box = el("div", "mapbox");
+  (d.def.src ? [d.def.src] : d.def.srcs).forEach(src => {
+    const a = el("a", "map-link"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+    const img = el("img", "map-img"); img.src = src; img.alt = d.def.alt || d.def.title; img.loading = "eager";
+    a.append(img); box.append(a);
+  });
+  box.append(el("p", "map-tip", "👆 Нажми на карту, чтобы открыть её крупно. На телефоне можно увеличить пальцами."));
+  d.body.append(box);
+  d.foot.hidden = true;
 };
 
 /* ===== Picture people (appearance words). p.av = { ...options } → SVG ===== */

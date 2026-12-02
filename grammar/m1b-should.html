@@ -214,6 +214,11 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 .part h2 { margin: 0; font-size: 21px; color: var(--on-accent); }
 .part p { margin: 4px 0 0; font-size: 15px; opacity: .9; }
 .board-end { margin-top: 40px; }
+.mapbox { display: flex; flex-direction: column; gap: 12px; }
+.map-link { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.map-img { display: block; width: 100%; height: auto; }
+.map-tip { margin: 0; font-size: 14px; color: var(--muted); }
+
 </style>
 
 <header class="hero wrap">
@@ -253,7 +258,7 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: советы: should + V, shouldn't + V, Should I…? Безопасность дома
-const META = { ls: "s7g-m1-should", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m1-should", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "pos", phrase: "You should + V", ru: "совет: тебе стоит…" },
   { id: "neg", phrase: "You shouldn't + V", ru: "совет: не стоит…" },
@@ -263,24 +268,8 @@ const P = [
   { id: "nos", phrase: "he should (не shoulds)", ru: "одна форма для всех" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Should — это совет: «стоит, следует».",
-    blocks: [
-      { h: "Совет — should / shouldn't", lines: [
-        ["You *should* wear a helmet.", "Тебе следует носить шлем."],
-        ["You *shouldn't* open the door to strangers.", "Не стоит открывать дверь незнакомцам."] ] },
-      { h: "Как образуется", lines: [
-        ["+ I / you / he / she / we / they *should* + V", "одна форма для всех"],
-        ["– *shouldn't* (should not) + V", ""],
-        ["? *Should* I call the police? — Yes, you *should*. / No, you *shouldn't*.", "вопрос и краткие ответы"] ] },
-      { h: "Полезные фразы", lines: [
-        ["What should I do?", "Что мне делать?"],
-        ["I think you should…", "Думаю, тебе стоит…"],
-        ["You shouldn't worry.", "Не волнуйся."] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ He shoulds go.  ✗ He should to go.", ""],
-        ["✓ He *should go*.", "без -s и без to"] ] }
-    ] },
+  { type: "map", title: "Карта правил: should / shouldn't", short: "Карта", src: "maps/should.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Хороший совет или плохой?", short: "Сортировка",
     instr: "Это хороший совет для безопасности дома? Выбери: стоит (should) или не стоит (shouldn't).",
@@ -439,7 +428,7 @@ function card(num, def) {
   const ex = el("article", "ex");
   const head = el("div", "ex-head");
   const h3 = el("h3");
-  h3.append(el("span", "num", def.type === "rule" ? "Правило" : `Задание ${++TASKN}`), def.title);
+  h3.append(el("span", "num", def.type === "rule" ? "Правило" : def.type === "map" ? "Карта" : `Задание ${++TASKN}`), def.title);
   const score = el("span", "score");
   head.append(h3, score);
   ex.append(head, el("p", "instr", def.instr));
@@ -950,6 +939,19 @@ RENDER.sort = function (d) {
     li.append(btns, fb); ol.append(li);
   });
   d.body.append(ol);
+};
+
+/* ===== Mind map picture(s) at the top of a grammar page ===== */
+RENDER.map = function (d) {
+  const box = el("div", "mapbox");
+  (d.def.src ? [d.def.src] : d.def.srcs).forEach(src => {
+    const a = el("a", "map-link"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+    const img = el("img", "map-img"); img.src = src; img.alt = d.def.alt || d.def.title; img.loading = "eager";
+    a.append(img); box.append(a);
+  });
+  box.append(el("p", "map-tip", "👆 Нажми на карту, чтобы открыть её крупно. На телефоне можно увеличить пальцами."));
+  d.body.append(box);
+  d.foot.hidden = true;
 };
 
 /* ===== Picture people (appearance words). p.av = { ...options } → SVG ===== */

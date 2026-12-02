@@ -5,7 +5,7 @@
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: советы: should + V, shouldn't + V, Should I…? Безопасность дома
-const META = { ls: "s7g-m1-should", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m1-should", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "pos", phrase: "You should + V", ru: "совет: тебе стоит…" },
   { id: "neg", phrase: "You shouldn't + V", ru: "совет: не стоит…" },
@@ -15,24 +15,8 @@ const P = [
   { id: "nos", phrase: "he should (не shoulds)", ru: "одна форма для всех" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Should — это совет: «стоит, следует».",
-    blocks: [
-      { h: "Совет — should / shouldn't", lines: [
-        ["You *should* wear a helmet.", "Тебе следует носить шлем."],
-        ["You *shouldn't* open the door to strangers.", "Не стоит открывать дверь незнакомцам."] ] },
-      { h: "Как образуется", lines: [
-        ["+ I / you / he / she / we / they *should* + V", "одна форма для всех"],
-        ["– *shouldn't* (should not) + V", ""],
-        ["? *Should* I call the police? — Yes, you *should*. / No, you *shouldn't*.", "вопрос и краткие ответы"] ] },
-      { h: "Полезные фразы", lines: [
-        ["What should I do?", "Что мне делать?"],
-        ["I think you should…", "Думаю, тебе стоит…"],
-        ["You shouldn't worry.", "Не волнуйся."] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ He shoulds go.  ✗ He should to go.", ""],
-        ["✓ He *should go*.", "без -s и без to"] ] }
-    ] },
+  { type: "map", title: "Карта правил: should / shouldn't", short: "Карта", src: "maps/should.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Хороший совет или плохой?", short: "Сортировка",
     instr: "Это хороший совет для безопасности дома? Выбери: стоит (should) или не стоит (shouldn't).",

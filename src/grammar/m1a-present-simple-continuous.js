@@ -5,7 +5,7 @@
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: работает каждый день или прямо сейчас? -s, do/does, am/is/are + -ing
-const META = { ls: "s7g-m1-ps-pc", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m1-ps-pc", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "s3", phrase: "he works, she watches", ru: "he / she / it + -s" },
   { id: "neg", phrase: "don't / doesn't + V", ru: "отрицание Present Simple" },
@@ -18,28 +18,8 @@ const P = [
   { id: "state", phrase: "like, know, want", ru: "глаголы состояния: без -ing" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Жёлтым выделено самое важное. Потом переходи к заданиям.",
-    blocks: [
-      { h: "Present Simple — обычно, всегда, часто", lines: [
-        ["I *play* football every Saturday.", "Я играю в футбол каждую субботу."],
-        ["He *plays*, she *watches*, it *flies*.", "he / she / it → прибавь -s / -es / -ies"],
-        ["She *doesn't* like milk. *Does* she like tea?", "отрицание и вопрос — с do / does"],
-        ["always, usually, often, sometimes, never, every day, on Mondays", "слова-подсказки"] ] },
-      { h: "Present Continuous — прямо сейчас", lines: [
-        ["Look! The baby *is sleeping*.", "Смотри! Малыш спит (сейчас)."],
-        ["I *am* reading. He *is* reading. They *are* reading.", "am / is / are + глагол с -ing"],
-        ["He *isn't* sleeping. *Is* he playing?", "отрицание и вопрос — с am / is / are"],
-        ["now, right now, at the moment, today, Look! Listen!", "слова-подсказки"] ] },
-      { h: "Как прибавить -ing", lines: [
-        ["read → reading, play → playing", "обычно просто -ing"],
-        ["write → writing, dance → dancing", "немое -e убираем"],
-        ["swim → swimming, run → running, sit → sitting", "короткое слово: согласная удваивается"],
-        ["lie → lying", "-ie → -y"] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ I am liking pizza.  ✓ I *like* pizza.", "like, love, hate, want, know, need, understand — без -ing"],
-        ["✗ She play tennis.  ✓ She *plays* tennis.", "не забывай -s у he / she / it"] ] }
-    ] },
+  { type: "map", title: "Карта правил: Present Simple vs Present Continuous", short: "Карта", src: "maps/ps-vs-pc.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Обычно или сейчас?", short: "Сортировка",
     instr: "Прочитай предложение. Это обычное действие или то, что происходит сейчас?",

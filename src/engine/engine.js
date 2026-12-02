@@ -54,7 +54,7 @@ function card(num, def) {
   const ex = el("article", "ex");
   const head = el("div", "ex-head");
   const h3 = el("h3");
-  h3.append(el("span", "num", def.type === "rule" ? "Правило" : `Задание ${++TASKN}`), def.title);
+  h3.append(el("span", "num", def.type === "rule" ? "Правило" : def.type === "map" ? "Карта" : `Задание ${++TASKN}`), def.title);
   const score = el("span", "score");
   head.append(h3, score);
   ex.append(head, el("p", "instr", def.instr));
@@ -565,6 +565,19 @@ RENDER.sort = function (d) {
     li.append(btns, fb); ol.append(li);
   });
   d.body.append(ol);
+};
+
+/* ===== Mind map picture(s) at the top of a grammar page ===== */
+RENDER.map = function (d) {
+  const box = el("div", "mapbox");
+  (d.def.src ? [d.def.src] : d.def.srcs).forEach(src => {
+    const a = el("a", "map-link"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+    const img = el("img", "map-img"); img.src = src; img.alt = d.def.alt || d.def.title; img.loading = "eager";
+    a.append(img); box.append(a);
+  });
+  box.append(el("p", "map-tip", "👆 Нажми на карту, чтобы открыть её крупно. На телефоне можно увеличить пальцами."));
+  d.body.append(box);
+  d.foot.hidden = true;
 };
 
 function startDrill(num, def) {

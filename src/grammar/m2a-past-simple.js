@@ -5,7 +5,7 @@
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: -ed и 2-я форма, didn't, Did…?, was / were, yesterday, ago, last
-const META = { ls: "s7g-m2-past-simple", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m2-past-simple", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "ed", phrase: "play → played, study → studied", ru: "правильные глаголы: -ed" },
   { id: "irr", phrase: "go → went, see → saw", ru: "неправильные: 2-я форма" },
@@ -16,31 +16,8 @@ const P = [
   { id: "mark", phrase: "yesterday, ago, last…", ru: "маркеры Past Simple" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Past Simple — действие было и закончилось в прошлом.",
-    blocks: [
-      { h: "Когда употребляется", lines: [
-        ["I *visited* Rome last summer.", "Я был в Риме прошлым летом."],
-        ["He *opened* the door, *saw* a ghost and *ran* away.", "цепочка действий в рассказе"],
-        ["Jules Verne *wrote* many books.", "факты из прошлого"] ] },
-      { h: "Правильные глаголы: V + -ed", lines: [
-        ["work → work*ed*, play → play*ed*", ""],
-        ["like → lik*ed*", "+ -d"],
-        ["study → stud*ied*", "согласная + y → ied"],
-        ["stop → stop*ped*", "удвоение"] ] },
-      { h: "Неправильные глаголы: 2-я форма", lines: [
-        ["go → *went*, see → *saw*, have → *had*", ""],
-        ["make → *made*, take → *took*, write → *wrote*", "список — в конце учебника, учим наизусть!"] ] },
-      { h: "Отрицание и вопрос", lines: [
-        ["I *didn't* see it.", "– didn't + V"],
-        ["*Did* you go? — Yes, I *did*. / No, I *didn't*.", "? Did + подлежащее + V"],
-        ["I / he / she / it *was* — you / we / they *were*", "be: wasn't / weren't, Was he…? Were they…?"] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ Did you went?  ✓ Did you *go*?", "после did — начальная форма"],
-        ["✗ I didn't saw it.  ✓ I didn't *see* it.", ""] ] },
-      { h: "Слова-подсказки", lines: [
-        ["yesterday, last week / month / year, two days ago, in 2010, when I was five", "вчера, на прошлой неделе, два дня назад…"] ] }
-    ] },
+  { type: "map", title: "Карта правил: Past Simple", short: "Карта", src: "maps/past-simple.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "mcq", title: "Вторая форма", short: "Формы",
     instr: "Выбери форму Past Simple.",

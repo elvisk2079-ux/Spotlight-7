@@ -5,7 +5,7 @@
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — правило усвоено. Красная рамка — повтори это правило.
 // HOME: index.html
 // HUB: раньше делал, а теперь нет: used to, didn't use to, Did you use to…?
-const META = { ls: "s7g-m2-used-to", cards: false, boardLabel: "Правила" };
+const META = { ls: "s7g-m2-used-to", cards: false, boardLabel: "Правила", flow: true };
 const P = [
   { id: "pos", phrase: "I used to + V", ru: "раньше (делал), а теперь нет" },
   { id: "neg", phrase: "didn't use to + V", ru: "раньше не (делал)" },
@@ -15,24 +15,8 @@ const P = [
   { id: "ps", phrase: "used to или Past Simple?", ru: "один раз → Past Simple" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. used to — привычка или состояние в прошлом, которых теперь нет.",
-    blocks: [
-      { h: "Раньше было, а теперь нет", lines: [
-        ["I *used to* have long hair.", "Раньше у меня были длинные волосы (а теперь нет)."],
-        ["My granny *used to* sew.", "Бабушка раньше шила."] ] },
-      { h: "Как образуется", lines: [
-        ["+ I / you / he / she / we / they *used to* + V", "одна форма для всех"],
-        ["– *didn't use to* + V", "He didn't use to like fish."],
-        ["? *Did* you *use to* + V? — Yes, I *did*. / No, I *didn't*.", ""] ] },
-      { h: "used to или Past Simple?", lines: [
-        ["I *used to* go to the park every day.", "много раз, привычка → used to"],
-        ["I *went* to the park yesterday.", "один раз → только Past Simple"] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ Did you used to…?  ✓ Did you *use to*…?", "после did — use без -d"],
-        ["✗ I use to play…  ✓ I *used to* play…", "в утверждении — used с -d"],
-        ["✗ I used to go there yesterday.", "с yesterday — Past Simple: I went there yesterday."] ] }
-    ] },
+  { type: "map", title: "Карта правил: used to", short: "Карта", src: "maps/used-to.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "gaps", title: "Сто лет назад", short: "История 1", keepOrder: true, layout: "text", pic: "🕯️🐎", story: "Life 100 Years Ago",
     instr: "Как жили люди сто лет назад? Выбери правильный вариант.",

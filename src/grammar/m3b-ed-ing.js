@@ -5,7 +5,7 @@
 // LEAD: Каждый правильный ответ — одна точка. Все точки зелёные — пара усвоена. Красная рамка — повтори эту пару.
 // HOME: index.html
 // HUB: bored или boring? -ed — что я чувствую, -ing — какой предмет / человек
-const META = { ls: "s7g-m3-ed-ing", cards: false, boardLabel: "Пары" };
+const META = { ls: "s7g-m3-ed-ing", cards: false, boardLabel: "Пары", flow: true };
 const P = [
   { id: "bore", phrase: "bored / boring", ru: "мне скучно / скучный" },
   { id: "int", phrase: "interested / interesting", ru: "мне интересно / интересный" },
@@ -21,29 +21,8 @@ const P = [
   { id: "con", phrase: "confused / confusing", ru: "запутался / запутанный" }
 ];
 const DRILLS = [
-  { type: "rule", title: "Запомни!", short: "Правило",
-    instr: "Прочитай правило. Главный вопрос: это ЧУВСТВО человека или ОПИСАНИЕ того, что это чувство вызывает?",
-    blocks: [
-      { h: "-ed — что я чувствую? (How do you feel?)", lines: [
-        ["I am *bored*.", "Мне скучно."],
-        ["We were *amazed* at the costumes.", "Мы были поражены костюмами."],
-        ["*excited* students, *interested* tourists", "взволнованные ученики, заинтересованные туристы"] ] },
-      { h: "-ing — какой он? (What is it like?)", lines: [
-        ["It was a *boring* film.", "Это был скучный фильм."],
-        ["an *amazing* story", "потрясающая история"],
-        ["Maths is *confusing*.", "Математика — запутанная (вызывает путаницу)."] ] },
-      { h: "Одна пара — две стороны", lines: [
-        ["The film was *boring*, so I was *bored*.", "Фильм скучный → мне скучно."],
-        ["The trip was *tiring*. We were *tired*.", "Поездка утомительная → мы устали."],
-        ["It was a *surprising* story. I was *surprised*.", "Удивительная история → я удивился."] ] },
-      { h: "Предлоги после -ed", lines: [
-        ["*interested in* football", "интересоваться футболом"],
-        ["*disappointed in* you", "разочарован в тебе"],
-        ["*amazed at*, *surprised at*, *bored with*, *frightened of*, *scared of*", ""] ] },
-      { h: "Ловушка!", warn: true, lines: [
-        ["✗ I feel boring.  ✓ I feel *bored*.", "Мне скучно. (boring — это «я скучный человек»!)"],
-        ["✗ I'm interesting in music.  ✓ I'm *interested in* music.", "Мне интересна музыка."] ] }
-    ] },
+  { type: "map", title: "Карта правил: -ing / -ed Participles", short: "Карта", src: "maps/ed-ing.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Чувство или описание?", short: "Сортировка",
     instr: "Прочитай по-русски. Это чувство человека (-ed) или описание вещи, события, человека (-ing)?",
