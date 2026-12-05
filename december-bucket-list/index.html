@@ -225,7 +225,7 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
   <a class="home" href="../index.html">← Все темы</a>
   <p class="eyebrow">Extra · Чемоданчик учителя английского · Vocabulary</p>
   <h1>December Bucket List</h1>
-  <p class="sub">Двенадцать слов из урока «December Bucket List» — гирлянды, ярмарка, венок, каток… Карточки и семь заданий.</p>
+  <p class="sub">Слова и фразы из урока «December Bucket List» — гирлянды, ярмарка, венок, каток + полезные фразы из текста. Карточки и семь заданий.</p>
 </header>
 
 <div class="bar">
@@ -253,7 +253,7 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 <script>
 // TITLE: December Bucket List
 // EYEBROW: Extra · Чемоданчик учителя английского · Vocabulary
-// SUB: Двенадцать слов из урока «December Bucket List» — гирлянды, ярмарка, венок, каток… Карточки и семь заданий.
+// SUB: Слова и фразы из урока «December Bucket List» — гирлянды, ярмарка, венок, каток + полезные фразы из текста. Карточки и семь заданий.
 // BOARD: Твои слова
 // HOME: ../index.html
 const META = { ls: "s7-december-bucket-list" };
@@ -269,7 +269,10 @@ const P = [
   { id: "card", phrase: "holiday card", ru: "праздничная открытка", en: "a card you send with seasonal wishes" },
   { id: "goal", phrase: "New Year goal", ru: "цель на Новый год", en: "something you want to do or improve next year" },
   { id: "pinecone", phrase: "pinecone", ru: "еловая шишка", en: "the woody cone of a pine tree" },
-  { id: "gratitude", phrase: "gratitude list", ru: "список благодарностей", en: "a list of things you are thankful for" }
+  { id: "gratitude", phrase: "gratitude list", ru: "список благодарностей", en: "a list of things you are thankful for" },
+  { id: "special", phrase: "one of the most special", ru: "один из самых особенных", en: "used with an adjective to say something is among the best examples of its kind" },
+  { id: "notonly", phrase: "not only about", ru: "не только о (чём-то)", en: "used to say that there is more to something than what was just mentioned" },
+  { id: "makefeel", phrase: "make life feel warm and meaningful", ru: "делать жизнь тёплой и наполненной смыслом", en: "used to describe something that turns an ordinary day into something special" }
 ];
 const DRILLS = [
   { type: "mcq", title: "What's the English word?", short: "Choose", instr: "Read the Russian word and tap the English one. (Выбери английское слово.)",
@@ -285,10 +288,13 @@ const DRILLS = [
       { id: "card", q: "праздничная открытка", o: ["holiday card", "gratitude list", "gingerbread", "wreath"] },
       { id: "goal", q: "цель на Новый год", o: ["New Year goal", "gratitude list", "ice rink", "snowman"] },
       { id: "pinecone", q: "еловая шишка", o: ["pinecone", "wreath", "gingerbread", "cosy blanket"] },
-      { id: "gratitude", q: "список благодарностей", o: ["gratitude list", "New Year goal", "holiday card", "festive lights"] }
+      { id: "gratitude", q: "список благодарностей", o: ["gratitude list", "New Year goal", "holiday card", "festive lights"] },
+      { id: "special", q: "один из самых особенных", o: ["one of the most special", "not only about", "make life feel warm and meaningful", "festive lights"] },
+      { id: "notonly", q: "не только о (чём-то)", o: ["not only about", "one of the most special", "gratitude list", "ice rink"] },
+      { id: "makefeel", q: "делать жизнь тёплой и наполненной смыслом", o: ["make life feel warm and meaningful", "one of the most special", "New Year goal", "cosy blanket"] }
     ] },
   { type: "meaning", title: "What is it?", short: "Meaning", instr: "Read the description and tap the word. (Прочитай описание и выбери слово.)",
-    ids: ["lights", "market", "ginger", "wreath", "blanket", "choc", "snowman", "rink", "card", "goal", "pinecone", "gratitude"] },
+    ids: ["lights", "market", "ginger", "wreath", "blanket", "choc", "snowman", "rink", "card", "goal", "pinecone", "gratitude", "special", "notonly", "makefeel"] },
   { type: "gaps", title: "Choose the word", short: "Sentences", instr: "Tap the word that fits the sentence. (Выбери слово, подходящее по смыслу.)",
     items: [
       { id: "lights", t: "The room looked magical with candles and {{*festive lights|hot chocolate|pinecones}}." },
@@ -302,7 +308,10 @@ const DRILLS = [
       { id: "card", t: "My sister sent a beautiful {{*holiday card|gratitude list|pinecone}} to her grandparents." },
       { id: "goal", t: "Her {{*New Year goal|gratitude list|holiday card}} is to read more books in English." },
       { id: "pinecone", t: "We found a {{*pinecone|snowman|wreath}} under the pine tree." },
-      { id: "gratitude", t: "I wrote a {{*gratitude list|holiday card|New Year goal}} to remember all the good things in my life." }
+      { id: "gratitude", t: "I wrote a {{*gratitude list|holiday card|New Year goal}} to remember all the good things in my life." },
+      { id: "special", t: "December is {{*one of the most special|not only about|a gratitude list}} months of the year." },
+      { id: "notonly", t: "It {{*is not only about|is one of the most|make life feel}} big holidays." },
+      { id: "makefeel", t: "Small moments {{*make life feel warm and meaningful|are one of the most special|are not only about}}." }
     ] },
   { type: "gaps", title: "Type the word", short: "Type it", instr: "Write the missing word. The Russian hint is in brackets. (Впиши слово.)",
     items: [
@@ -317,7 +326,10 @@ const DRILLS = [
       { id: "card", t: "My sister sent a holiday [[card]] (открытка) to her grandparents." },
       { id: "goal", t: "My New Year [[goal]] (цель) is to read more books." },
       { id: "pinecone", t: "We found a [[pinecone]] (шишка) under the tree." },
-      { id: "gratitude", t: "I wrote a [[gratitude]] list (список благодарностей)." }
+      { id: "gratitude", t: "I wrote a [[gratitude]] list (список благодарностей)." },
+      { id: "special", t: "December is one of the most [[special]] months of the year (особенных)." },
+      { id: "notonly", t: "It is [[not]] only about big holidays (не только о)." },
+      { id: "makefeel", t: "Small moments make life [[feel]] warm and meaningful (делают жизнь тёплой)." }
     ] },
   { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the sentence right? (Верно или неверно?)",
     items: [
@@ -332,7 +344,10 @@ const DRILLS = [
       { id: "card", t: "A holiday card is a card with seasonal wishes.", ok: true },
       { id: "goal", t: "A New Year goal is something you did last year.", ok: false, fix: "A New Year goal is something you want to do next year." },
       { id: "pinecone", t: "A pinecone is the woody cone of a pine tree.", ok: true },
-      { id: "gratitude", t: "A gratitude list is a list of things you are thankful for.", ok: true }
+      { id: "gratitude", t: "A gratitude list is a list of things you are thankful for.", ok: true },
+      { id: "special", t: "\"One of the most special\" means something is among the best examples of its kind.", ok: true },
+      { id: "notonly", t: "\"Not only about\" means something involves more than just one thing.", ok: true },
+      { id: "makefeel", t: "\"Make life feel warm\" means life becomes cold and empty.", ok: false, fix: "\"Make life feel warm\" means life becomes warm and pleasant." }
     ] },
   { type: "order", title: "Make a sentence", short: "Word order", instr: "Tap the words in the right order. (Составь предложение.)",
     items: [
@@ -347,7 +362,10 @@ const DRILLS = [
       { id: "card", q: "Моя сестра отправила праздничную открытку бабушке.", s: "My sister sent a holiday card to her grandmother." },
       { id: "goal", q: "Моя цель на Новый год — читать больше книг.", s: "My New Year goal is to read more books." },
       { id: "pinecone", q: "Мы нашли шишку под елью.", s: "We found a pinecone under the tree." },
-      { id: "gratitude", q: "Я написала список благодарностей.", s: "I wrote a gratitude list." }
+      { id: "gratitude", q: "Я написала список благодарностей.", s: "I wrote a gratitude list." },
+      { id: "special", q: "Декабрь — один из самых особенных месяцев года.", s: "December is one of the most special months of the year." },
+      { id: "notonly", q: "Это не только о больших праздниках.", s: "It is not only about big holidays." },
+      { id: "makefeel", q: "Маленькие моменты делают жизнь тёплой и наполненной смыслом.", s: "Small moments make life feel warm and meaningful." }
     ] },
   { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the key word. (Скажи и напиши по-английски.)",
     items: [
@@ -362,7 +380,10 @@ const DRILLS = [
       { id: "card", ru: "Я отправила праздничную открытку другу.", en: "I sent a holiday card to my friend.", key: "holiday card" },
       { id: "goal", ru: "Какая у тебя цель на Новый год?", en: "What is your New Year goal?", key: "new year goal" },
       { id: "pinecone", ru: "Под деревом лежит шишка.", en: "There is a pinecone under the tree.", key: "pinecone" },
-      { id: "gratitude", ru: "Я веду список благодарностей каждый день.", en: "I write a gratitude list every day.", key: "gratitude list" }
+      { id: "gratitude", ru: "Я веду список благодарностей каждый день.", en: "I write a gratitude list every day.", key: "gratitude list" },
+      { id: "special", ru: "Этот день был одним из самых особенных в моей жизни.", en: "This day was one of the most special in my life.", key: "one of the most special" },
+      { id: "notonly", ru: "Отдых — это не только про большие праздники.", en: "The holiday season is not only about big celebrations.", key: "not only about" },
+      { id: "makefeel", ru: "Маленькие вещи делают жизнь тёплой и наполненной смыслом.", en: "Small things make life feel warm and meaningful.", key: "make.{0,15}feel warm" }
     ] }
 ];
 
