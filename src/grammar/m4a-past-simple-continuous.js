@@ -18,8 +18,9 @@ const P = [
   { id: "seq", phrase: "opened, saw, ran", ru: "цепочка действий — Past Simple" }
 ];
 const DRILLS = [
-  { type: "map", title: "Карта правил: Past Simple vs Past Continuous", short: "Карта", src: "maps/past-simple-vs-continuous.jpg",
-    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
+  { type: "map", title: "Карты правил: Past Continuous и Past Simple vs Past Continuous", short: "Карты",
+    srcs: ["maps/past-continuous.jpg", "maps/past-simple-vs-continuous.jpg"],
+    instr: "Сначала внимательно посмотри на карты с правилами. Потом листай вниз и делай задания." },
 
   /* ---------- Часть 1. Past Simple ---------- */
   { type: "gaps", part: "Часть 1. Past Simple", partSub: "Правильные и неправильные глаголы",

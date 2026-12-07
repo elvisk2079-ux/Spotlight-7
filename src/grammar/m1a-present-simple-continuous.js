@@ -18,8 +18,9 @@ const P = [
   { id: "state", phrase: "like, know, want", ru: "глаголы состояния: без -ing" }
 ];
 const DRILLS = [
-  { type: "map", title: "Карта правил: Present Simple vs Present Continuous", short: "Карта", src: "maps/ps-vs-pc.jpg",
-    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
+  { type: "map", title: "Карты правил: Present Simple, Present Continuous, Stative Verbs", short: "Карты",
+    srcs: ["maps/present-simple.jpg", "maps/present-continuous.jpg", "maps/ps-vs-pc.jpg", "maps/stative-verbs.jpg"],
+    instr: "Сначала внимательно посмотри на карты с правилами. Потом листай вниз и делай задания." },
 
   { type: "sort", title: "Обычно или сейчас?", short: "Сортировка",
     instr: "Прочитай предложение. Это обычное действие или то, что происходит сейчас?",
