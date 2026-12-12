@@ -320,6 +320,20 @@ const DRILLS = [
   { type: "write", title: "Напиши по-английски", short: "Пишем", instr: "Напиши английское слово." }
 ];
 
+const VERB3 = {"be": "was/were – been", "become": "became – become", "break": "broke – broken", "buy": "bought – bought", "catch": "caught – caught", "come": "came – come", "eat": "ate – eaten", "fall": "fell – fallen", "feed": "fed – fed", "feel": "felt – felt", "find": "found – found", "get": "got – got", "give": "gave – given", "go": "went – gone", "grow": "grew – grown", "have": "had – had", "hear": "heard – heard", "hide": "hid – hidden", "let": "let – let", "run": "ran – run", "say": "said – said", "sing": "sang – sung", "take": "took – taken", "think": "thought – thought", "wear": "wore – worn", "win": "won – won", "dream": "dreamed – dreamed", "stop": "stopped – stopped", "top": "topped – topped", "put": "put – put", "make": "made – made", "see": "saw – seen", "know": "knew – known", "write": "wrote – written", "read": "read – read", "speak": "spoke – spoken", "tell": "told – told", "leave": "left – left", "meet": "met – met", "sleep": "slept – slept", "swim": "swam – swum", "teach": "taught – taught", "bring": "brought – brought", "begin": "began – begun", "drink": "drank – drunk", "drive": "drove – driven", "fly": "flew – flown", "forget": "forgot – forgotten", "lose": "lost – lost", "pay": "paid – paid", "send": "sent – sent", "sit": "sat – sat", "stand": "stood – stood", "spend": "spent – spent", "understand": "understood – understood", "hurt": "hurt – hurt", "cut": "cut – cut", "draw": "drew – drawn", "keep": "kept – kept", "lead": "led – led", "ride": "rode – ridden", "sell": "sold – sold", "show": "showed – shown", "build": "built – built", "hold": "held – held"};
+const VERBREG = new Set(["act", "appear", "ask", "call", "cause", "change", "clean", "climb", "close", "contain", "create", "date", "decide", "decorate", "detect", "discuss", "fix", "guard", "help", "improve", "include", "introduce", "join", "look", "need", "open", "organise", "plant", "play", "protect", "provide", "pull", "push", "realise", "recover", "refrigerate", "release", "replace", "research", "save", "score", "start", "succeed", "train", "upload", "use", "visit", "wait", "work"]);
+function verb3(p) {
+  if (p.forms) return p.forms;
+  if (!p.past) return "";
+  const ws = p.phrase.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
+  for (const w of ws) {
+    for (const b of [w, w.replace(/s$/, ""), w.replace(/es$/, "")]) {
+      if (VERB3[b]) return `${b} – ${VERB3[b]}`;
+      if (VERBREG.has(b)) { const ed = b.endsWith("e") ? b + "d" : b + "ed"; return `${b} – ${ed} – ${ed}`; }
+    }
+  }
+  return "";
+}
 /* ===== Drill engine (shared). Expects META, P, DRILLS defined before this script. ===== */
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -350,7 +364,7 @@ function renderBoard() {
     if (n >= g) learned++;
     const chip = el("div", "chip" + (n >= g ? " master" : r.m > r.c ? " weak" : ""));
     chip.append(el("span", "ph", p.phrase));
-    if (p.past) chip.append(el("span", "past", `прош.: ${p.past}`));
+    if (p.past) { const v3 = verb3(p); chip.append(el("span", "past", v3 ? v3 : `прош.: ${p.past}`)); }
     chip.append(el("span", "ru", p.ru));
     const dots = el("span", "dots");
     dots.setAttribute("aria-label", `${n} of ${g}`);
@@ -729,7 +743,7 @@ RENDER.cards = function (d) {
     if (p.av && typeof avatarSVG === "function") node.append(picEl(p, "pic fc-pic"));
     if (en) {
       node.append(el("div", "fc-word", p.phrase));
-      if (p.past) node.append(el("div", "fc-past", `прошедшее время: ${p.past}`));
+      if (p.past) { const v3 = verb3(p); node.append(el("div", "fc-past", v3 ? `3 формы: ${v3}` : `прошедшее время: ${p.past}`)); }
       if (HAS_TTS) {
         const s = el("button", "speak", "🔊"); s.type = "button"; s.setAttribute("aria-label", "listen");
         s.addEventListener("click", e => { e.stopPropagation(); speak(sayText(p)); });

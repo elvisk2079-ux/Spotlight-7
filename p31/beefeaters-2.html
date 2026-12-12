@@ -210,6 +210,15 @@ p.text { margin: 0 0 10px; line-height: 2.2; }
 .fc-pic { width: 150px; height: 200px; }
 .flip.has-pic .flip-in { min-height: 380px; }
 .q-pic { width: 120px; height: 160px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; padding: 2px; }
+.part { margin: 40px 0 4px; padding: 14px 18px; border-radius: 12px; background: var(--accent); color: var(--on-accent); }
+.part h2 { margin: 0; font-size: 21px; color: var(--on-accent); }
+.part p { margin: 4px 0 0; font-size: 15px; opacity: .9; }
+.board-end { margin-top: 40px; }
+.mapbox { display: flex; flex-direction: column; gap: 12px; }
+.map-link { display: block; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+.map-img { display: block; width: 100%; height: auto; }
+.map-tip { margin: 0; font-size: 14px; color: var(--muted); }
+
 </style>
 
 <header class="hero wrap">
@@ -337,6 +346,20 @@ const DRILLS = [
   { type: "write", title: "Напиши по-английски", short: "Пишем", instr: "Напиши английское слово. Если забыл — вернись к карточкам." }
 ];
 
+const VERB3 = {"be": "was/were – been", "become": "became – become", "break": "broke – broken", "buy": "bought – bought", "catch": "caught – caught", "come": "came – come", "eat": "ate – eaten", "fall": "fell – fallen", "feed": "fed – fed", "feel": "felt – felt", "find": "found – found", "get": "got – got", "give": "gave – given", "go": "went – gone", "grow": "grew – grown", "have": "had – had", "hear": "heard – heard", "hide": "hid – hidden", "let": "let – let", "run": "ran – run", "say": "said – said", "sing": "sang – sung", "take": "took – taken", "think": "thought – thought", "wear": "wore – worn", "win": "won – won", "dream": "dreamed – dreamed", "stop": "stopped – stopped", "top": "topped – topped", "put": "put – put", "make": "made – made", "see": "saw – seen", "know": "knew – known", "write": "wrote – written", "read": "read – read", "speak": "spoke – spoken", "tell": "told – told", "leave": "left – left", "meet": "met – met", "sleep": "slept – slept", "swim": "swam – swum", "teach": "taught – taught", "bring": "brought – brought", "begin": "began – begun", "drink": "drank – drunk", "drive": "drove – driven", "fly": "flew – flown", "forget": "forgot – forgotten", "lose": "lost – lost", "pay": "paid – paid", "send": "sent – sent", "sit": "sat – sat", "stand": "stood – stood", "spend": "spent – spent", "understand": "understood – understood", "hurt": "hurt – hurt", "cut": "cut – cut", "draw": "drew – drawn", "keep": "kept – kept", "lead": "led – led", "ride": "rode – ridden", "sell": "sold – sold", "show": "showed – shown", "build": "built – built", "hold": "held – held"};
+const VERBREG = new Set(["act", "appear", "ask", "call", "cause", "change", "clean", "climb", "close", "contain", "create", "date", "decide", "decorate", "detect", "discuss", "fix", "guard", "help", "improve", "include", "introduce", "join", "look", "need", "open", "organise", "plant", "play", "protect", "provide", "pull", "push", "realise", "recover", "refrigerate", "release", "replace", "research", "save", "score", "start", "succeed", "train", "upload", "use", "visit", "wait", "work"]);
+function verb3(p) {
+  if (p.forms) return p.forms;
+  if (!p.past) return "";
+  const ws = p.phrase.toLowerCase().replace(/[^a-z' ]/g, " ").split(/\s+/).filter(Boolean);
+  for (const w of ws) {
+    for (const b of [w, w.replace(/s$/, ""), w.replace(/es$/, "")]) {
+      if (VERB3[b]) return `${b} – ${VERB3[b]}`;
+      if (VERBREG.has(b)) { const ed = b.endsWith("e") ? b + "d" : b + "ed"; return `${b} – ${ed} – ${ed}`; }
+    }
+  }
+  return "";
+}
 /* ===== Drill engine (shared). Expects META, P, DRILLS defined before this script. ===== */
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -367,7 +390,7 @@ function renderBoard() {
     if (n >= g) learned++;
     const chip = el("div", "chip" + (n >= g ? " master" : r.m > r.c ? " weak" : ""));
     chip.append(el("span", "ph", p.phrase));
-    if (p.past) chip.append(el("span", "past", `прош.: ${p.past}`));
+    if (p.past) { const v3 = verb3(p); chip.append(el("span", "past", v3 ? v3 : `прош.: ${p.past}`)); }
     chip.append(el("span", "ru", p.ru));
     const dots = el("span", "dots");
     dots.setAttribute("aria-label", `${n} of ${g}`);
@@ -380,13 +403,20 @@ function renderBoard() {
   document.getElementById("fill").style.width = `${(learned / P.length) * 100}%`;
 }
 
+let TASKN = 0;
 function card(num, def) {
+  if (def.part) {
+    const ph = el("div", "part");
+    ph.append(el("h2", null, def.part));
+    if (def.partSub) ph.append(el("p", null, def.partSub));
+    document.getElementById("main").append(ph);
+  }
   const sec = el("section");
   sec.id = `d${num}`;
   const ex = el("article", "ex");
   const head = el("div", "ex-head");
   const h3 = el("h3");
-  h3.append(el("span", "num", `Задание ${num}`), def.title);
+  h3.append(el("span", "num", def.type === "rule" ? "Правило" : def.type === "map" ? "Карта" : `Задание ${++TASKN}`), def.title);
   const score = el("span", "score");
   head.append(h3, score);
   ex.append(head, el("p", "instr", def.instr));
@@ -739,7 +769,7 @@ RENDER.cards = function (d) {
     if (p.av && typeof avatarSVG === "function") node.append(picEl(p, "pic fc-pic"));
     if (en) {
       node.append(el("div", "fc-word", p.phrase));
-      if (p.past) node.append(el("div", "fc-past", `прошедшее время: ${p.past}`));
+      if (p.past) { const v3 = verb3(p); node.append(el("div", "fc-past", v3 ? `3 формы: ${v3}` : `прошедшее время: ${p.past}`)); }
       if (HAS_TTS) {
         const s = el("button", "speak", "🔊"); s.type = "button"; s.setAttribute("aria-label", "listen");
         s.addEventListener("click", e => { e.stopPropagation(); speak(sayText(p)); });
@@ -899,6 +929,19 @@ RENDER.sort = function (d) {
   d.body.append(ol);
 };
 
+/* ===== Mind map picture(s) at the top of a grammar page ===== */
+RENDER.map = function (d) {
+  const box = el("div", "mapbox");
+  (d.def.src ? [d.def.src] : d.def.srcs).forEach(src => {
+    const a = el("a", "map-link"); a.href = src; a.target = "_blank"; a.rel = "noopener";
+    const img = el("img", "map-img"); img.src = src; img.alt = d.def.alt || d.def.title; img.loading = "eager";
+    a.append(img); box.append(a);
+  });
+  box.append(el("p", "map-tip", "👆 Нажми на карту, чтобы открыть её крупно. На телефоне можно увеличить пальцами."));
+  d.body.append(box);
+  d.foot.hidden = true;
+};
+
 /* ===== Picture people (appearance words). p.av = { ...options } → SVG ===== */
 const AV_HAIR = { blond: "#EFC75E", red: "#C9532F", brown: "#7A4A26", fair: "#E3D3A0", dark: "#2B2220", grey: "#A7A7A7", white: "#E8E8E8" };
 function avatarSVG(o) {
@@ -1017,5 +1060,12 @@ const CARDS = { type: "cards", title: "Карточки", short: "Карточк
 (META.cards === false ? DRILLS : [CARDS, ...DRILLS]).forEach((def, i) => startDrill(i + 1, def));
 COUNTING = false;
 renderBoard();
+if (META.flow) {
+  /* one long scroll: no task chips on top, progress board at the end */
+  document.getElementById("nav").hidden = true;
+  const bs = document.getElementById("board-sec");
+  bs.parentNode.append(bs);
+  bs.classList.add("board-end");
+}
 
 </script>
