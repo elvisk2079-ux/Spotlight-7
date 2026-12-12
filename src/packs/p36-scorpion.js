@@ -1,5 +1,5 @@
 // TITLE: Scorpion in Bunch of Grapes!
-// EYEBROW: Spotlight 7 · стр. 36 · 4a · текст B
+// EYEBROW: Spotlight 7 · стр. 36 · 4a · упр. 3 · текст B · News Stories
 // SUB: 18 слов из текста про скорпиона – bunch of grapes, deadly, caused panic, inside, bought, while, husband, bravely, caught… Карточки с озвучкой и много заданий.
 // BOARD: Твои слова
 const META = { ls: "s7-p36-scorpion" };

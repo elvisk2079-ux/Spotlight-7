@@ -1,5 +1,5 @@
 // TITLE: Types of Media
-// EYEBROW: Spotlight 7 · стр. 36 · 4a · упражнение 2
+// EYEBROW: Spotlight 7 · стр. 36 · 4a · упр. 2 · Types of Media
 // SUB: 20 слов о СМИ – local news, daily horoscopes, interviews, weather reports, cartoon strips, advertisements, documentaries… Карточки с озвучкой и много заданий.
 // BOARD: Твои слова
 const META = { ls: "s7-p36-media" };

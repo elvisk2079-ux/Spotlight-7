@@ -1,5 +1,5 @@
 // TITLE: The Bear Necessities
-// EYEBROW: Spotlight 7 · стр. 36 · 4a · текст A
+// EYEBROW: Spotlight 7 · стр. 36 · 4a · упр. 3 · текст A · News Stories
 // SUB: 25 слов из текста про медведя на кухне – woman, came home, hungry, porridge, quickly, call for help, eventually… Карточки с озвучкой и много заданий.
 // BOARD: Твои слова
 const META = { ls: "s7-p36-bear" };
