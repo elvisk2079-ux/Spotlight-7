@@ -802,12 +802,18 @@ const RENDER = {
       const model = el("p", "model"); model.hidden = true;
       let solved = false;
       const re = new RegExp(`(^|[^a-z'])(${it.key})($|[^a-z'])`, "i");
+      /* alternatives that start with a contraction ('ll, 're, 've…) attach to the word before them */
+      const topAlts = []; let depth = 0, cur = "";
+      for (const ch of it.key) { if (ch === "(") depth++; if (ch === ")") depth--; if (ch === "|" && !depth) { topAlts.push(cur); cur = ""; } else cur += ch; }
+      topAlts.push(cur);
+      const apos = topAlts.filter(a => a.startsWith("'"));
+      const reApos = apos.length ? new RegExp(`[a-z](${apos.join("|")})($|[^a-z'])`, "i") : null;
       const check = () => {
         if (solved || !ta.value.trim()) return;
         const v = norm(ta.value);
         ta.classList.remove("ok", "bad");
         model.hidden = false; model.innerHTML = "";
-        if (re.test(v)) {
+        if (re.test(v) || (reApos && reApos.test(v))) {
           solved = true; ta.classList.add("ok"); ta.readOnly = true;
           model.append("Правильно! Ответ: ", el("b", null, it.en));
           d.ok++; setScore(d); hit(it.id, true);
