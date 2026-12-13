@@ -16,6 +16,9 @@ const P = [
   { id: "noto", phrase: "saw him go (не to go)", ru: "после see / hear / let / make — без to" }
 ];
 const DRILLS = [
+  { type: "map", title: "Карта правил: Complex Object", short: "Карта", src: "maps/complex-object.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
+
   { type: "rule", title: "Запомни!", short: "Правило",
     instr: "Прочитай правило. Complex Object — это «глагол + кого + что делает».",
     blocks: [

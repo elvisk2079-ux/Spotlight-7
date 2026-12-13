@@ -15,6 +15,9 @@ const P = [
   { id: "act", phrase: "Tom wrote → was written by Tom", ru: "актив → пассив" }
 ];
 const DRILLS = [
+  { type: "map", title: "Карта правил: Passive Voice", short: "Карта", src: "maps/passive.jpg",
+    instr: "Сначала внимательно посмотри на карту с правилом. Потом листай вниз и делай задания." },
+
   { type: "rule", title: "Запомни!", short: "Правило",
     instr: "Прочитай правило. В пассиве главное — что сделали, а не кто.",
     blocks: [
